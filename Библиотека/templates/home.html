@@ -1,0 +1,189 @@
+{% extends "base.html" %}
+{% block title %}
+    Главная — Библиотека
+{% endblock %}
+{% block content %}
+    <div class="page-heading">
+        <div>
+            <p class="eyebrow">
+                ОБЗОР
+            </p>
+            <h1>
+                Добро пожаловать 
+            </h1>
+            <p class="subtitle">
+                Общая информация о работе библиотеки
+            </p>
+        </div>
+    </div>
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-label">
+                Книг в каталоге
+            </div>
+            <div class="stat-value">
+                {{ stats.titles }}
+            </div>
+            <div class="stat-note">
+                Разных наименований
+            </div>
+            <div class="stat-icon purple">
+                ▤
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">
+                Всего экземпляров
+            </div>
+            <div class="stat-value">
+                {{ stats.copies }}
+            </div>
+            <div class="stat-note">
+                Книжный фонд
+            </div>
+            <div class="stat-icon green">
+                ▥
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">
+                Сейчас выдано
+            </div>
+            <div class="stat-value">
+                {{ stats.issued }}
+            </div>
+            <div class="stat-note">
+                На руках у читателей
+            </div>
+            <div class="stat-icon orange">
+                ↗
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">
+                Просрочено
+            </div>
+            <div class="stat-value">
+                {{ stats.overdue }}
+            </div>
+            <div class="stat-note">
+                Требуют возврата
+            </div>
+            <div class="stat-icon red">
+                !
+            </div>
+        </div>
+    </div>
+    <div class="content-card">
+        <div class="section-title">
+            <div>
+                <h2>
+                    Быстрые действия
+                </h2>
+                <p>
+                    Основные операции библиотеки
+                </p>
+            </div>
+        </div>
+        <div class="quick-grid">
+            <a class="quick-card" href="{{ url_for('books_page') }}">
+                <span class="quick-icon purple">
+                    ▤
+                </span>
+                <strong>
+                    Каталог книг
+                </strong>
+                <small>
+                    Посмотреть все книги и наличие
+                </small>
+                <b>
+                    Открыть →
+                </b>
+            </a>
+            <a class="quick-card" href="{{ url_for('issue_page') }}">
+                <span class="quick-icon green">
+                    ↗
+                </span>
+                <strong>
+                    Выдать книгу
+                </strong>
+                <small>
+                    Оформить выдачу читателю
+                </small>
+                <b>
+                    Открыть →
+                </b>
+            </a>
+            <a class="quick-card" href="{{ url_for('returns_page') }}">
+                <span class="quick-icon orange">
+                    ↙
+                </span>
+                <strong>
+                    Принять возврат
+                </strong>
+                <small>
+                    Отметить возвращённую книгу
+                </small>
+                <b>
+                    Открыть →
+                </b>
+            </a>
+        </div>
+    </div>
+    <div class="content-card">
+        <div class="section-title">
+            <div>
+                <h2>
+                    Последние выдачи
+                </h2>
+                <p>
+                    Недавно оформленные операции
+                </p>
+            </div>
+        </div>
+        {% if recent %}
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>
+                                ЧИТАТЕЛЬ
+                            </th>
+                            <th>
+                                КНИГА
+                            </th>
+                            <th>
+                                ДАТА ВЫДАЧИ
+                            </th>
+                            <th>
+                                ВЕРНУТЬ ДО
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in recent %}
+                            <tr>
+                                <td class="strong">
+                                    {{ item.reader }}
+                                </td>
+                                <td>
+                                    {{ item.book }}
+                                </td>
+                                <td>
+                                    {{ item.issue_date }}
+                                </td>
+                                <td>
+                                    {{ item.due_date }}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="empty">
+                Выдач пока нет.
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}

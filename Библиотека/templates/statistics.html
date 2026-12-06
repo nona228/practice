@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}
+    Статистика — Библиотека
+{% endblock %}
+{% block content %}
+    <div class="page-heading">
+        <div>
+            <p class="eyebrow">
+                АНАЛИТИКА
+            </p>
+            <h1>
+                Статистика выдачи
+            </h1>
+            <p class="subtitle">
+                Основные показатели использования книжного фонда
+            </p>
+        </div>
+    </div>
+    <div class="stats-grid compact">
+        <div class="stat-card">
+            <div class="stat-label">
+                Всего экземпляров
+            </div>
+            <div class="stat-value">
+                {{ stats.copies }}
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">
+                Выдач за всё время
+            </div>
+            <div class="stat-value">
+                {{ stats.total_issues }}
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">
+                Свободно сейчас
+            </div>
+            <div class="stat-value">
+                {{ stats.free }}
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">
+                Выдано сейчас
+            </div>
+            <div class="stat-value">
+                {{ stats.issued }}
+            </div>
+        </div>
+    </div>
+    <div class="content-card metric-card">
+        <div>
+            <p class="eyebrow">
+                ПОКАЗАТЕЛЬ ВЫДАЧИ
+            </p>
+            <div class="metric">
+                {{ "%.2f"|format(stats.turnover) }}
+            </div>
+            <p class="subtitle">
+                Количество выдач в расчёте на один экземпляр книжного фонда
+            </p>
+        </div>
+    </div>
+{% endblock %}

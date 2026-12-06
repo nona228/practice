@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}
+    Должники — Библиотека
+{% endblock %}
+{% block content %}
+    <div class="page-heading">
+        <div>
+            <p class="eyebrow">
+                КОНТРОЛЬ ВОЗВРАТОВ
+            </p>
+            <h1>
+                Должники
+            </h1>
+            <p class="subtitle">
+                Читатели, у которых истёк срок возврата книги
+            </p>
+        </div>
+        <span class="count-pill">
+            {{ debtors|length }}
+            записей
+        </span>
+    </div>
+    <div class="content-card">
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>
+                            ЧИТАТЕЛЬ
+                        </th>
+                        <th>
+                            КНИГА
+                        </th>
+                        <th>
+                            СРОК ВОЗВРАТА
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in debtors %}
+                        <tr>
+                            <td class="strong">
+                                {{ item.reader }}
+                            </td>
+                            <td>
+                                {{ item.book }}
+                            </td>
+                            <td>
+                                <span class="late-label">
+                                    {{ item.due_date }}
+                                </span>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% if not debtors %}
+            <div class="empty">
+                Просроченных выдач нет. Отличная работа!
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}

@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}
+    Каталог книг — Библиотека
+{% endblock %}
+{% block content %}
+    <div class="page-heading">
+        <div>
+            <p class="eyebrow">
+                КОЛЛЕКЦИЯ
+            </p>
+            <h1>
+                Каталог книг
+            </h1>
+            <p class="subtitle">
+                Все книги библиотеки и количество свободных экземпляров
+            </p>
+        </div>
+        <span class="count-pill">
+            {{ books|length }}
+            наименований
+        </span>
+    </div>
+    <div class="content-card">
+        <div class="section-title">
+            <div>
+                <h2>
+                    Список книг
+                </h2>
+                <p>
+                    Доступность экземпляров обновляется автоматически
+                </p>
+            </div>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>
+                            №
+                        </th>
+                        <th>
+                            НАЗВАНИЕ КНИГИ
+                        </th>
+                        <th>
+                            АВТОР
+                        </th>
+                        <th>
+                            ВСЕГО
+                        </th>
+                        <th>
+                            СВОБОДНО
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for book in books %}
+                        <tr>
+                            <td class="muted">
+                                {{ book.id }}
+                            </td>
+                            <td class="strong">
+                                {{ book.name }}
+                            </td>
+                            <td>
+                                {{ book.author }}
+                            </td>
+                            <td>
+                                {{ book.total }}
+                            </td>
+                            <td>
+                                <span class="availability {{ 'available' if book.free >
+                                    0 else 'unavailable' }}">
+                                    {{ book.free }}
+                                </span>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endblock %}

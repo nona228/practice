@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}
+    Общий отчёт — Библиотека
+{% endblock %}
+{% block content %}
+    <div class="page-heading">
+        <div>
+            <p class="eyebrow">
+                СВОДКА
+            </p>
+            <h1>
+                Общий отчёт
+            </h1>
+            <p class="subtitle">
+                Сводная информация о состоянии библиотеки
+            </p>
+        </div>
+    </div>
+    <div class="content-card report-card">
+        {% for label, value in [('Книг в каталоге', stats.titles), ('Всего экземпляров', stats.copies), ('Свободных экземпляров', stats.free), ('Выданных экземпляров', stats.issued), ('Активных выдач', stats.issued), ('Просроченных выдач', stats.overdue)] %}
+            <div class="report-row">
+                <span>
+                    {{ label }}
+                </span>
+                <strong>
+                    {{ value }}
+                </strong>
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}

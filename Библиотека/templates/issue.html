@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}
+    Выдача книг — Библиотека
+{% endblock %}
+{% block content %}
+    <div class="page-heading">
+        <div>
+            <p class="eyebrow">
+                ОПЕРАЦИИ
+            </p>
+            <h1>
+                Выдача книги
+            </h1>
+            <p class="subtitle">
+                Выберите книгу и укажите имя читателя
+            </p>
+        </div>
+    </div>
+    <div class="two-column">
+        <div class="content-card">
+            <div class="section-title">
+                <div>
+                    <h2>
+                        Книги в наличии
+                    </h2>
+                    <p>
+                        Выберите свободный экземпляр
+                    </p>
+                </div>
+            </div>
+            <div class="book-options">
+                {% for book in books %}
+                    <div class="book-option">
+                        <div>
+                            <strong>
+                                {{ book.name }}
+                            </strong>
+                            <small>
+                                {{ book.author }}
+                            </small>
+                        </div>
+                        <span class="availability {{ 'available' if book.free >
+                            0 else 'unavailable' }}">
+                            {{ book.free }}
+                            свободно
+                        </span>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+        <div class="content-card form-card">
+            <div class="section-title">
+                <div>
+                    <h2>
+                        Новая выдача
+                    </h2>
+                    <p>
+                        Срок возврата — 14 дней
+                    </p>
+                </div>
+            </div>
+            <form method="post">
+                <label for="book_id">
+                    Книга
+                </label>
+                <select name="book_id" id="book_id" required>
+                    <option value="">
+                        Выберите книгу
+                    </option>
+                    {% for book in books %}
+                        <option value="{{ book.id }}" {% if book.free <= 0 %}disabled{% endif %}>
+                            {{ book.name }}
+                            — свободно:
+                            {{ book.free }}
+                        </option>
+                    {% endfor %}
+                </select>
+                <label for="reader">
+                    Имя читателя
+                </label>
+                <input type="text" name="reader" id="reader" placeholder="Например, Иван Иванов" required>
+                <button class="button primary" type="submit">
+                    Выдать книгу
+                </button>
+            </form>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>
+            {% block title %}
+                Библиотека
+            {% endblock %}
+        </title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    </head>
+    <body>
+        <div class="layout">
+            <aside class="sidebar">
+                <div class="brand">
+                    <div class="brand-mark">
+                        Б
+                    </div>
+                    <div>
+                        <strong>
+                            Библиотека
+                        </strong>
+                        <small>
+                            СИСТЕМА УПРАВЛЕНИЯ
+                        </small>
+                    </div>
+                </div>
+                <div class="menu-caption">
+                    МЕНЮ
+                </div>
+                <nav class="navigation">
+                    <a class="{{ 'active' if active == 'home' else '' }}" href="{{ url_for('home') }}">
+                        <span>
+                            ⌂
+                        </span>
+                        Главная
+                    </a>
+                    <a class="{{ 'active' if active == 'books' else '' }}" href="{{ url_for('books_page') }}">
+                        <span>
+                            ▤
+                        </span>
+                        Каталог книг
+                    </a>
+                    <a class="{{ 'active' if active == 'issue' else '' }}" href="{{ url_for('issue_page') }}">
+                        <span>
+                            ↗
+                        </span>
+                        Выдача книг
+                    </a>
+                    <a class="{{ 'active' if active == 'returns' else '' }}" href="{{ url_for('returns_page') }}">
+                        <span>
+                            ↙
+                        </span>
+                        Возврат книг
+                    </a>
+                    <a class="{{ 'active' if active == 'debtors' else '' }}" href="{{ url_for('debtors_page') }}">
+                        <span>
+                            !
+                        </span>
+                        Должники
+                    </a>
+                    <a class="{{ 'active' if active == 'popularity' else '' }}" href="{{ url_for('popularity_page') }}">
+                        <span>
+                            ★
+                        </span>
+                        Популярность
+                    </a>
+                    <a class="{{ 'active' if active == 'statistics' else '' }}" href="{{ url_for('statistics_page') }}">
+                        <span>
+                            ▥
+                        </span>
+                        Статистика
+                    </a>
+                    <a class="{{ 'active' if active == 'report' else '' }}" href="{{ url_for('report_page') }}">
+                        <span>
+                            ▧
+                        </span>
+                        Общий отчёт
+                    </a>
+                </nav>
+                <div class="sidebar-bottom">
+                    <span class="status-dot">
+                    </span>
+                    База данных подключена
+                </div>
+            </aside>
+            <main class="main">
+                <header class="topbar">
+                    <span>
+                        Информационная система библиотеки
+                    </span>
+                    <span class="today">
+                        {{ current_date }}
+                    </span>
+                </header>
+                <section class="page">
+                    {% with messages = get_flashed_messages(with_categories=true) %}
+                        {% if messages %}
+                            {% for category, message in messages %}
+                                <div class="notice {{ category }}">
+                                    {{ message }}
+                                </div>
+                            {% endfor %}
+                        {% endif %}
+                    {% endwith %}
+                    {% block content %}
+                    {% endblock %}
+                </section>
+                <footer>
+                    Информационная система «Библиотека»
+                </footer>
+            </main>
+        </div>
+    </body>
+</html>

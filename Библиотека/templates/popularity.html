@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}
+    Популярность — Библиотека
+{% endblock %}
+{% block content %}
+    <div class="page-heading">
+        <div>
+            <p class="eyebrow">
+                АНАЛИТИКА
+            </p>
+            <h1>
+                Популярность книг
+            </h1>
+            <p class="subtitle">
+                Рейтинг книг по количеству выдач читателям
+            </p>
+        </div>
+    </div>
+    <div class="content-card">
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>
+                            МЕСТО
+                        </th>
+                        <th>
+                            НАЗВАНИЕ КНИГИ
+                        </th>
+                        <th>
+                            АВТОР
+                        </th>
+                        <th>
+                            КОЛИЧЕСТВО ВЫДАЧ
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in popular %}
+                        <tr>
+                            <td>
+                                <span class="rank">
+                                    {{ loop.index }}
+                                </span>
+                            </td>
+                            <td class="strong">
+                                {{ item.name }}
+                            </td>
+                            <td>
+                                {{ item.author }}
+                            </td>
+                            <td>
+                                {{ item.amount }}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endblock %}

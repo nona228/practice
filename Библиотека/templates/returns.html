@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}
+    Возврат книг — Библиотека
+{% endblock %}
+{% block content %}
+    <div class="page-heading">
+        <div>
+            <p class="eyebrow">
+                ОПЕРАЦИИ
+            </p>
+            <h1>
+                Возврат книг
+            </h1>
+            <p class="subtitle">
+                Активные выдачи и оформление возврата
+            </p>
+        </div>
+    </div>
+    <div class="content-card">
+        <div class="section-title">
+            <div>
+                <h2>
+                    Книги на руках у читателей
+                </h2>
+                <p>
+                    Выберите запись, чтобы принять книгу
+                </p>
+            </div>
+            <span class="count-pill">
+                {{ issues|length }}
+                активных выдач
+            </span>
+        </div>
+        {% if issues %}
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>
+                                ЧИТАТЕЛЬ
+                            </th>
+                            <th>
+                                КНИГА
+                            </th>
+                            <th>
+                                ДАТА ВЫДАЧИ
+                            </th>
+                            <th>
+                                ВЕРНУТЬ ДО
+                            </th>
+                            <th>
+                                ДЕЙСТВИЕ
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in issues %}
+                            <tr>
+                                <td class="strong">
+                                    {{ item.reader }}
+                                </td>
+                                <td>
+                                    {{ item.book }}
+                                </td>
+                                <td>
+                                    {{ item.issue_date }}
+                                </td>
+                                <td>
+                                    {{ item.due_date }}
+                                    {% if item.due_date < today %}
+                                        <span class="late-label">
+                                            Просрочено
+                                        </span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <form method="post" class="inline-form">
+                                        <input type="hidden" name="issue_id" value="{{ item.id }}">
+                                        <button class="button small primary" type="submit">
+                                            Вернуть
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="empty">
+                Сейчас нет книг, ожидающих возврата.
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}
